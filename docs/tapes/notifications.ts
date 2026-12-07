@@ -41,7 +41,12 @@ async function capture(name: string, messages: Message[]) {
     await page.waitForTimeout(1000);
     // Just the notification cards, without the web app's header and composer.
     await page.addStyleTag({ content: "header, footer, form { display: none !important; }" });
-    await page.locator(".infinite-scroll-component .MuiStack-root").first().screenshot({ path: `docs/media/${name}${dark ? "-dark" : ""}.png` });
+    const box = (await page.locator(".infinite-scroll-component .MuiStack-root").first().boundingBox())!;
+    const pad = 12;
+    await page.screenshot({
+      path: `docs/media/${name}${dark ? "-dark" : ""}.png`,
+      clip: { x: 0, y: Math.max(0, box.y - pad), width: 390, height: box.height + pad * 2 },
+    });
   }
   await browser.close();
 }

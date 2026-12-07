@@ -44,7 +44,7 @@ permit-renewer watches your permit and issues the next one about a minute after 
 
 ### What you need
 
-| | |
+| You need | Why |
 | --- | --- |
 | **A computer with Node.js 22.18 or newer** | Only for setup. Get it from [nodejs.org](https://nodejs.org) (the LTS version). After setup, your computer can be off. |
 | **A free Cloudflare account** | Where the renewer runs. Setup opens a browser so you can sign up or log in at [cloudflare.com](https://dash.cloudflare.com/sign-up). No credit card needed. |
