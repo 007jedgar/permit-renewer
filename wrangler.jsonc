@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "permit-renewer",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  // Every minute. Almost every run exits after a single KV read; the
+  // vppermits API is only called when a permit is due or none is tracked.
+  "triggers": { "crons": ["* * * * *"] },
+  "kv_namespaces": [{ "binding": "STATE" }],
+  "vars": {
+    "TIMEZONE": "America/Chicago",
+    // When no permit is being tracked, a fresh one is only issued inside this
+    // window. Renewals of an expiring permit always happen immediately.
+    "WINDOW_START": "13:00",
+    "WINDOW_END": "14:00",
+    // Notifications flag drift once the renewal time of day passes this.
+    "DRIFT_WARN_AFTER": "15:00"
+  },
+  "observability": { "enabled": true }
+}

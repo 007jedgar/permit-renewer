@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How permit-renewer works</title>
+  <desc id="d">A Cloudflare Worker checks every minute. When the permit expires it logs in to vppermits.com, issues a new 24-hour permit, and sends a phone notification through ntfy. Permits chain back to back with about a one minute gap.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; }
+    .accent { fill: #ddf4ff; stroke: #54aeff; }
+    .t { fill: #1f2328; }
+    .m { fill: #59636e; }
+    .line { stroke: #8c959f; }
+    .arrow { fill: #8c959f; }
+    .permit { fill: #2da44e; }
+    .permit-t { fill: #ffffff; }
+    .gap { fill: #cf222e; }
+    .axis { stroke: #d0d7de; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; }
+      .accent { fill: #0c2d6b; stroke: #1f6feb; }
+      .t { fill: #e6edf3; }
+      .m { fill: #9198a1; }
+      .line { stroke: #6e7681; }
+      .arrow { fill: #6e7681; }
+      .permit { fill: #238636; }
+      .gap { fill: #f85149; }
+      .axis { stroke: #30363d; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="arrow"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="880" height="420" rx="12"/>
+
+  <!-- Architecture -->
+  <rect class="accent" x="32" y="32" width="260" height="104" rx="10" stroke-width="1.5"/>
+  <text class="t" x="52" y="64" font-size="16" font-weight="600">Cloudflare Worker</text>
+  <text class="m" x="52" y="88" font-size="13">Your own free account</text>
+  <text class="m" x="52" y="108" font-size="13">Wakes up every minute; usually</text>
+  <text class="m" x="52" y="125" font-size="13">just checks the saved expiry time</text>
+
+  <rect class="card" x="588" y="24" width="260" height="68" rx="10" stroke-width="1.5"/>
+  <text class="t" x="608" y="52" font-size="16" font-weight="600">vppermits.com</text>
+  <text class="m" x="608" y="74" font-size="13">Logs in, issues a 24-hour permit</text>
+
+  <rect class="card" x="588" y="104" width="260" height="68" rx="10" stroke-width="1.5"/>
+  <text class="t" x="608" y="132" font-size="16" font-weight="600">ntfy → your phone</text>
+  <text class="m" x="608" y="154" font-size="13">"Permit renewed" or "FAILED"</text>
+
+  <path class="line" d="M292 70 H540 V58 H582" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="m" x="312" y="62" font-size="12">only when the permit expires</text>
+  <path class="line" d="M292 104 H540 V138 H582" fill="none" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="m" x="312" y="96" font-size="12">after every renewal or failure</text>
+
+  <!-- Timeline -->
+  <text class="t" x="32" y="222" font-size="16" font-weight="600">Permits chain back to back</text>
+  <text class="m" x="32" y="244" font-size="13">A permit can only be issued after the previous one expires, so the Worker renews within about a minute.</text>
+
+  <line class="axis" x1="32" y1="330" x2="848" y2="330" stroke-width="1"/>
+
+  <rect class="permit" x="72" y="276" width="240" height="40" rx="6"/>
+  <text class="permit-t" x="88" y="301" font-size="13" font-weight="600">Permit 1 · 24 h</text>
+  <rect class="gap" x="312" y="270" width="4" height="52" rx="1"/>
+  <rect class="permit" x="316" y="276" width="240" height="40" rx="6"/>
+  <text class="permit-t" x="332" y="301" font-size="13" font-weight="600">Permit 2 · 24 h</text>
+  <rect class="gap" x="556" y="270" width="4" height="52" rx="1"/>
+  <rect class="permit" x="560" y="276" width="240" height="40" rx="6"/>
+  <text class="permit-t" x="576" y="301" font-size="13" font-weight="600">Permit 3 · 24 h</text>
+  <text class="m" x="812" y="301" font-size="16">…</text>
+
+  <g font-size="12" class="m">
+    <line class="axis" x1="72" y1="326" x2="72" y2="336"/>
+    <text x="72" y="352" text-anchor="middle">Mon 1:00 PM</text>
+    <text x="72" y="368" text-anchor="middle">first permit</text>
+    <line class="axis" x1="314" y1="326" x2="314" y2="336"/>
+    <text x="314" y="352" text-anchor="middle">Tue 1:01 PM</text>
+    <text x="314" y="368" text-anchor="middle">renewed</text>
+    <line class="axis" x1="558" y1="326" x2="558" y2="336"/>
+    <text x="558" y="352" text-anchor="middle">Wed 1:02 PM</text>
+    <text x="558" y="368" text-anchor="middle">renewed</text>
+  </g>
+  <rect class="gap" x="32" y="390" width="10" height="10" rx="1"/>
+  <text class="m" x="50" y="399" font-size="12">≈ 1 minute without a permit while the old one expires and the new one is issued</text>
+</svg>

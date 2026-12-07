@@ -1,0 +1,30 @@
+{
+  "name": "permit-renewer",
+  "version": "1.0.0",
+  "description": "Automatically renews a vppermits.com 24-hour guest parking permit, with phone notifications.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "status": "node scripts/status.mjs",
+    "pause": "wrangler kv key put paused 1 --binding STATE --remote",
+    "resume": "wrangler kv key delete paused --binding STATE --remote",
+    "logs": "wrangler tail --format pretty",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "playwright": "^1.65.2",
+    "qrcode-terminal": "^0.12.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.171.1"
+  }
+}
